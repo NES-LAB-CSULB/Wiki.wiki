@@ -109,6 +109,43 @@ predictions <- predict(fit, iris)
 table(predictions, iris$Species)
 ```
 
+Here is a sample that Tim wrote a while back to perform the processing on actual car data:
+```R
+#require the C5.0 library
+#  use 'install.packages("C50")' to install otherwise
+require(C50)
+
+# seed the random number generator
+set.seed(98125)
+
+# the number of randomized training samples to use
+training_count <- 70
+
+# get the data from the csv file
+vehicles <- read.table( file="vehicle_data.csv", header=TRUE, sep="," )
+
+# createa random numbering based off of the number of data entries
+random_order <- runif(nrow(vehicles))
+
+# get a randomized ordering of vehicle data
+rvehicles <- vehicles[order(random_order),]
+
+# run C5.0 on the data
+v1 <- C5.0(rvehicles[1:training_count ,-1],rvehicles[1:training_count ,1])
+
+# display a summary of the C5.0 output
+summary(v1)
+
+# use the remaining data set (training_count+) to check the performance of the decision tree
+prediction <- predict(v1,rvehicles[training_count+1:nrow(vehicles),])
+
+# show the confusion matrix of the prediction
+table(rvehicles[training_count+1:nrow(vehicles),1], prediction)
+
+# plot the decision tree
+plot(v1)
+```
+
 
 ## References
 + [Non-Linear Classification in R with Decision Trees](https://machinelearningmastery.com/non-linear-classification-in-r-with-decision-trees/)
