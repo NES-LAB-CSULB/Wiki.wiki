@@ -35,8 +35,6 @@ Doxygen can create documentation in the following formats:
 * DocBook
 
 
-
-
 Doxygen comments will often be either single-line comments (`///`) or multiline comments with an extra asterisk at the beginning (`/** ... */`), for example:
 
 	/// <- a single line Doxygen comment
@@ -73,9 +71,15 @@ To install eclox from within Code Composer Studio:
 #### Graphviz - Graph Visualization Software
 [Graphviz](http://www.graphviz.org/) is open source graph visualization software
 which Doxygen uses to generate dependancy figures and other graphics.
+
 ##### Installing Graphviz
 Graphviz is open source software and may be downloaded from [their website](http://www.graphviz.org/Download.php).
 
 ## Firmware Designs
 * Basic TX/RX firmware for transmitting raw sensor data from a transmitting node to a receiving node.
 * [Power Profiling firmware](PowerProfiling.md)
+
+
+## Miscellaneous Topics
+* [Using Git](UsingGit.md)
+* [Decision Trees](DecisionTrees.md)
