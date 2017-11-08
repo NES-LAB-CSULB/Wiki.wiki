@@ -1,6 +1,89 @@
 # Decision Trees
 
+Decision trees attempt to split data on characteristics that yield the most information gain as a result of each split.
+
+In other words, the algorithm determines which split yields the most data on an individual attribute and reiterates the process on each subset created from splitting the dataset on the given attribute. In the table below, each row is a sample, where each column corresponds to an attribute that the decision tree might use for
+
 Decision trees can be implemented via several layers of IF-ELSE statements.
+
+For example, let's take the following dataset in order to determine whether, or not, the weather is permitting to play a game of golf:
+
+Outlook  | Temperature | Humidity | Windy | Play?
+:------- | :---------: | :------: | :---: | :---:
+Sunny    | 85          | 85       | FALSE | FALSE
+Sunny    | 80          | 90       | TRUE  | FALSE
+Overcast | 83          | 78       | FALSE | TRUE
+Rain     | 70          | 96       | FALSE | TRUE
+Rain     | 68          | 80       | FALSE | TRUE
+Rain     | 65          | 70       | TRUE  | FALSE
+Overcast | 64          | 65       | TRUE  | TRUE
+Sunny    | 72          | 95       | FALSE | FALSE
+Sunny    | 69          | 70       | FALSE | TRUE
+Rain     | 75          | 80       | FALSE | TRUE
+Sunny    | 75          | 70       | TRUE  | TRUE
+Overcast | 72          | 90       | TRUE  | TRUE
+Overcast | 81          | 75       | FALSE | TRUE
+Rain     | 71          | 80       | TRUE  | FALSE
+
+Notice that not all possible values are defined for each variable (Temperature Humidity, etc.).
+
+Looking at our data, we can see that every sample for `Overcast` yields a TRUE result. This quality leads to `Overcast` being a good candidate to initially split the data on.
+
+Running this dataset through the C5.0 algorithm yields the following tree:
+```
+Outlook = overcast: 1 (4)
+Outlook = rain:
+:...Windy = FALSE: 1  (3)
+:   Windy = TRUE:  0  (2)
+Outlook = sunny:
+:...Humidity <= 75: 1 (2)
+    Humidity >  75: 0 (3)
+```
+Or in a graphical manner:
+![A graphical representation of the decision tree created using the above dataset.](img/sample_decision_tree.png "A graphical representation of the decision tree created using the above dataset.")
+
+Essentially, this decision tree tells us under what circumstances we should consider playing golf, based on the input dataset table.
+
+The decision tree captures the logic as follows:
+
+* **IF** the `Outlook` is that the weather will be `Overcast`, **THEN** play golf.  
++ ELSE  
+ + **IF** `Outlook` is that the weather forecast is `Rain`, **THEN** check to see if it is `Windy`.  
+   * **IF** it is `WINDY`, **THEN** do not play golf.  
+   + ELSE  
+     * **IF** it is not `Windy`, **THEN** play golf.  
+     * ELSE  
+       * **IF** `Outlook` is that the weather will be `Sunny`, **THEN** check the `Humidity`.  
+         * **IF** `Humidity` is greater than 75, **THEN** do not play Golf.  
+         * ELSE `Humidity` is less than or equal to 75, **THEN** play golf.
+
+In pseudocode, this can also be represented as:
+```c
+bool shouldPlayGolf()
+{
+	switch (Outlook)
+	{
+		case Overcast:
+			return true;
+		case Rain:
+			if (Windy)
+				return false;
+			else
+				return true;
+		case Sunny:
+			if (Humidity > 75)
+				return false;
+			else
+				return true;
+	}
+}
+```  
+
+If we rearrange the dataset table and highlight the features based on what we've gotten from the decision tree, we can see where the algorithm split on each of the attributes of the sample set:
+![The above dataset with relevant information highlighted to denote the features used in the decision tree.](img/sample_dataset_highlighted.png "The above dataset with relevant information highlighted to denote the features used in the decision tree.")
+
+Notice that no branches utilized the `Temperature` attribute - the algorithm was not able to find a meaningful way to split the data on this characteristic and is, therefore, left out of the decision-making process.
+
 
 ## Decision Trees In R
 
@@ -10,6 +93,18 @@ To install a package (library) in R, all you need to do is type the following on
 install.packages("<package_name>")
 ```
 where 'package_name' is the name of the package to install.
+
+#### Installing C5.0 Package
+To install the C5.0 package, type:
+```r
+install.packages("C50")
+```
+
+#### Installing rpart Package
+To install the rpart package, type:
+```r
+install.packages("rpart")
+```
 
 ### Example Code
 The following examples are taken from [Non-Linear Classification in R with Decision Trees](https://machinelearningmastery.com/non-linear-classification-in-r-with-decision-trees/).
