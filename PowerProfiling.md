@@ -54,3 +54,24 @@ The Node Analyzer Companion Software (NACS) is a Java program written to interfa
 NACS is responsible for storing the sampled power measurements while also controlling the overall profiling procedure.
 
 ![The Node Analyzer/NACS Interface.](img/nacs_interface.png "The Node Analyzer/NACS Interface.")
+
+
+## Power Profiles
+Below is a table of defined power profiles:
+
+Profile ID | Objective                               | Description                                      | Profile Flow            | Notes
+:--------- | :-------------------------------------- | :----------------------------------------------- | :---------------------- | :------------------------------------------------
+10         | Get baseline consumtion metric for LPM3 | Sleep in LPM3 for 10 ms with radio in sleep      | Sleep in LPM3 for 10 ms | Ensure that Radio is in sleep mode and XT2OFF = 1
+11         | Get baseline consumtion metric for LPM2 | Sleep in LPM2 for 10 ms with radio in sleep      | Sleep in LPM2 for 10 ms | Ensure that Radio is in sleep mode and XT2OFF = 1
+12         | Get baseline consumtion metric for LPM1 | Sleep in LPM1 for 10 ms with radio in sleep      | Sleep in LPM1 for 10 ms | Ensure that Radio is in sleep mode and XT2OFF = 1
+13         | Get baseline consumtion metric for LPM0 | Sleep in LPM0 for 10 ms with radio in sleep      | Sleep in LPM0 for 10 ms | Ensure that Radio is in sleep mode and XT2OFF = 1
+14         | Get baseline for LPM3 and Radio IDLE    | Sleep in LPM3 for 10 ms with radio in IDLE mode  | Sleep in LPM3 for 10 ms | Ensure that Radio is in IDLE mode
+15         | Get baseline for LPM2 and Radio IDLE    | Sleep in LPM2 for 10 ms with radio in IDLE mode | Sleep in LPM2 for 10 ms | Ensure that Radio is in IDLE mode
+16         | Get baseline for LPM1 and Radio IDLE    | Sleep in LPM1 for 10 ms with radio in IDLE mode | Sleep in LPM1 for 10 ms | Ensure that Radio is in IDLE mode
+17         | Get baseline for LPM0 and Radio IDLE    | Sleep in LPM0 for 10 ms with radio in IDLE mode | Sleep in LPM0 for 10 ms | Ensure that Radio is in IDLE mode
+18         | Get baseline for LPM3 and Radio RX      | Sleep in LPM3 for 10 ms with radio in RX mode    | Sleep in LPM3 for 10 ms | Ensure that Radio is in RX mode, auto calibration on transition from RX/TX to IDLE (FS_AUTOCAL=2)
+19         | Get baseline for LPM2 and Radio RX      | Sleep in LPM2 for 10 ms with radio in RX mode   | Sleep in LPM2 for 10 ms | Ensure that Radio is in RX mode, auto calibration on transition from RX/TX to IDLE (FS_AUTOCAL=2)
+20         | Get baseline for LPM1 and Radio RX      | Sleep in LPM1 for 10 ms with radio in RX mode   | Sleep in LPM1 for 10 ms | Ensure that Radio is in RX mode, auto calibration on transition from RX/TX to IDLE (FS_AUTOCAL=2)
+21         | Get baseline for LPM0 and Radio RX      | Sleep in LPM0 for 10 ms with radio in RX mode   | Sleep in LPM0 for 10 ms | Ensure that Radio is in RX mode, auto calibration on transition from RX/TX to IDLE (FS_AUTOCAL=2)
+50         | Wake & transmit profile for 64 bytes    | Sleep in LPM3 for 1s, wake, transmit 64 bytes, sleep in LPM3 for 100ms |  1. Sleep in LP3 for 1 second<br/>2. Wake, transition to TX mode, and transmit 64 bytes over radio interface<br/>3. Return to sleep in LPM3 mode for 100ms.     |    Ensure that Radio is in RX mode, auto calibration on transition from RX/TX to IDLE (FS_AUTOCAL=2)
+51         | Check WOR power Consumption             | Radio wakes every 125ms to listen for an incoming packet. The radio waits for up to 15.6ms for a packet and transitions to sleep if no packet is received.   |    1. Disable WOR (Set WORCTRL.ACLK_PD=1)<br/>2. Configure WOR timing<br/>3. Put radio into SLEEP mode<br/>4. Enable WOR interrupts (EVENT0=RFIFG14, EVENT1=RFIFG14)<br/>5. Enable WOR (WORCTRL.ACLK_PD=0)<br/>6. Processor sleep in LPM3 until WOR (EVENT0) interrupt<br/>7. Processor sends strobe SIDLE to wake the radio core<br/>8. Processor sleep in LPM3 until WOR (EVENT1) interrupt<br/>9. Processor exits sleep for 89us minimum (use a timer for this) to transition from IDLE to RX mode (See Section 25.2.4 for why)         |      See 25.3.3.7.3 in the CC430 User's Guide For how to configure WOR<br/><hr/>* WOR_RES=0<hr/>* EVENT0 Time: WOREVT1 = 0x10, WOREVT0 = 0x00<hr/>* RX Timeout: MCSM2.RX_TIME = 0 => 15.6ms
