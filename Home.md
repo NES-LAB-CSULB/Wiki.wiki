@@ -14,7 +14,7 @@ To begin firmware development, you will need:
 - Some Git program (see [Using Git](/branch/master/UsingGit.md) for more information)
 
 ## Coding Conventions
-Before you begin committing code, please read through the [Coding Standards](blob/master/CodingStandards.md) to learn how the code should be written and formatted for better readability and consistency.
+Before you begin committing code, please read through the [Coding Standards](CodingStandards.md) to learn how the code should be written and formatted for better readability and consistency.
 
 ## Importing Code Composer Projects into a workspace
 To import an existing project into your workspace, go to `File` > `Import` > `Code Composer Studio` > `Existing CCS/CCE Eclipse Projects` and navigate to the directory where your local copy resides.
