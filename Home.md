@@ -77,7 +77,7 @@ Graphviz is open source software and may be downloaded from [their website](http
 
 ## Firmware Designs
 * Basic TX/RX firmware for transmitting raw sensor data from a transmitting node to a receiving node.
-* [Power Profiling firmware](PowerProfiling.md)
+* [Power Profiling firmware](PowerProfiling)
 
 
 ## Miscellaneous Topics
