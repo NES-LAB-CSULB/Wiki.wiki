@@ -82,5 +82,5 @@ Graphviz is open source software and may be downloaded from [their website](http
 
 ## Miscellaneous Topics
 * [[Using Git|UsingGit]]
-* [[Decision Trees|DecisionTrees]
+* [[Decision Trees|DecisionTrees]]
 * [[SPI|SPI]]
