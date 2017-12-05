@@ -11,7 +11,7 @@ To begin firmware development, you will need:
 + MSP430 Compiler v17.6 (or later, 17.x versions)
  - can be installed during CCS installation process, or later via `Help` > `Install New Software` and search for the apropriate compiler
 - TI-RTOS for the MSP430
-- Some Git program (see [[Using Git|UsingGit]]() for more information)
+- Some Git program (see [[Using Git|UsingGit]] for more information)
 
 ## Coding Conventions
 Before you begin committing code, please read through the [[Coding Standards|CodingStandards]] to learn how the code should be written and formatted for better readability and consistency.
